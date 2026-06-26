@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>유전연구소</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { height: 100%; }
+      body {
+        background: #000; overflow: hidden;
+        font-family: 'Noto Sans KR', sans-serif;
+        height: 100%;
+        /* iOS Safari 등 브라우저 주소창 제외한 실제 높이 */
+        height: -webkit-fill-available;
+      }
+      #game-container {
+        display: flex;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh; /* 브라우저 주소창 제외 실제 뷰포트 */
+        height: -webkit-fill-available;
+        position: relative;
+      }
+      #hud-left {
+        width: 200px;
+        min-width: 200px;
+        background: rgba(10, 15, 30, 0.92);
+        border-right: 1px solid #2a4a6a;
+        color: #cce;
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 10;
+      }
+      #phaser-canvas-wrap {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+      #phaser-canvas-wrap canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      /* 태블릿(1024px 이하)에서 HUD 패널 축소 */
+      @media (max-width: 1024px) {
+        #hud-left, #hud-right { width: 140px; min-width: 140px; padding: 10px 8px; font-size: 12px; }
+      }
+      @media (max-width: 768px) {
+        #hud-left, #hud-right { width: 100px; min-width: 100px; padding: 8px 6px; font-size: 11px; }
+      }
+      /* 메인/이름입력 화면에서 HUD 패널 숨김 */
+      body.hide-hud #hud-left,
+      body.hide-hud #hud-right { display: none; }
+
+      #hud-right {
+        width: 200px;
+        min-width: 200px;
+        background: rgba(10, 15, 30, 0.92);
+        border-left: 1px solid #2a4a6a;
+        color: #cce;
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        z-index: 10;
+      }
+      #name-overlay {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.85);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 20px;
+        color: #eef;
+      }
+      #name-overlay.active { display: flex; }
+      #name-overlay input {
+        background: #0a1525;
+        border: 1px solid #4af;
+        color: #eef;
+        padding: 10px 16px;
+        font-size: 18px;
+        border-radius: 4px;
+        outline: none;
+        width: 260px;
+        text-align: center;
+      }
+      #name-overlay button {
+        background: #1a5a8a;
+        border: none;
+        color: #eef;
+        padding: 10px 28px;
+        font-size: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #name-overlay button:hover { background: #2a7ab0; }
+      #clue-popup {
+        display: none;
+        position: absolute;
+        bottom: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(10,25,40,0.95);
+        border: 1px solid #4af;
+        color: #eef;
+        padding: 14px 20px;
+        border-radius: 6px;
+        z-index: 50;
+        max-width: 320px;
+        text-align: center;
+      }
+      #interact-hint {
+        display: none;
+        position: absolute;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.7);
+        color: #4af;
+        padding: 6px 14px;
+        border-radius: 4px;
+        font-size: 14px;
+        z-index: 50;
+        pointer-events: none;
+      }
+      #sim-overlay {
+        display: none;
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.75);
+        z-index: 80;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+        color: #eef;
+      }
+      #sim-overlay.active { display: flex; }
+      #rankup-banner {
+        display: none;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #0a2a4a, #1a5a2a);
+        border: 2px solid #4f8;
+        color: #eef;
+        padding: 24px 40px;
+        border-radius: 10px;
+        font-size: 20px;
+        text-align: center;
+        z-index: 200;
+        pointer-events: none;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-CT5QOwHZ.js"></script>
+  </head>
+  <body>
+    <div id="game-container">
+      <div id="hud-left">
+        <div id="hud-rank">
+          <div style="font-size:11px;color:#89a;margin-bottom:4px">연구원 등급</div>
+          <div id="rank-badge" style="font-size:15px;font-weight:bold;color:#4af">인턴 연구원</div>
+          <div style="margin-top:6px;background:#1a2a3a;border-radius:4px;height:8px;overflow:hidden">
+            <div id="rank-bar" style="height:100%;background:#4af;width:5%;transition:width 0.8s"></div>
+          </div>
+        </div>
+        <div id="hud-timer">
+          <div style="font-size:11px;color:#89a;margin-bottom:2px">타이머</div>
+          <div id="timer-display" style="font-size:22px;font-family:monospace;color:#fa4">15:00</div>
+        </div>
+        <div id="hud-clues">
+          <div style="font-size:11px;color:#89a;margin-bottom:4px">수집한 단서</div>
+          <div id="clue-list" style="display:flex;flex-direction:column;gap:4px;font-size:13px"></div>
+        </div>
+        <button id="btn-settings" style="
+          margin-top:auto;background:#0e1e30;border:1px solid #3a5a7a;color:#89a;
+          padding:7px 8px;border-radius:4px;cursor:pointer;font-size:12px;
+          display:flex;align-items:center;justify-content:center;gap:5px;">
+          ⚙ 설정
+        </button>
+      </div>
+
+      <!-- 설정 팝업 -->
+      <div id="settings-popup" style="
+        display:none; position:fixed; inset:0;
+        background:rgba(0,0,0,0.72); z-index:300;
+        align-items:center; justify-content:center;">
+        <div style="
+          background:#0a1624; border:1px solid #2a5a8a; border-radius:10px;
+          padding:28px 32px; min-width:320px; color:#cde; display:flex;
+          flex-direction:column; gap:20px;">
+          <div style="font-size:17px;font-weight:bold;color:#4af;text-align:center" id="settings-title">⚙ 설정</div>
+
+          <!-- 언어 -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:12px;color:#89a" id="settings-lang-label">언어</div>
+            <div style="display:flex;gap:6px" id="settings-lang-btns">
+              <button data-lang="ko" style="flex:1;padding:8px 4px;border-radius:4px;border:1px solid #2a5a8a;background:#0e1e30;color:#cde;cursor:pointer;font-size:13px">한국어</button>
+              <button data-lang="zh" style="flex:1;padding:8px 4px;border-radius:4px;border:1px solid #2a5a8a;background:#0e1e30;color:#cde;cursor:pointer;font-size:13px">中文</button>
+              <button data-lang="ru" style="flex:1;padding:8px 4px;border-radius:4px;border:1px solid #2a5a8a;background:#0e1e30;color:#cde;cursor:pointer;font-size:13px">Русский</button>
+            </div>
+            <div id="settings-lang-note" style="font-size:11px;color:#e94;display:none">
+              ※ 언어 변경 시 게임이 재시작됩니다.
+            </div>
+          </div>
+
+          <!-- 음량 -->
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:12px;color:#89a" id="settings-vol-label">음량</span>
+              <span id="settings-vol-pct" style="font-size:13px;color:#4af;font-weight:bold">80%</span>
+            </div>
+            <input id="settings-vol-slider" type="range" min="0" max="100" value="80" style="
+              width:100%;accent-color:#4af;cursor:pointer;height:6px;" />
+          </div>
+
+          <!-- 닫기 -->
+          <button id="settings-close" style="
+            background:#1a3a5a;border:1px solid #4af;color:#eef;
+            padding:9px;border-radius:4px;cursor:pointer;font-size:14px;">
+            닫기
+          </button>
+        </div>
+      </div>
+
+      <div id="phaser-canvas-wrap">
+        <div id="name-overlay">
+          <div style="font-size:13px;color:#89a;letter-spacing:2px">유전연구소 인턴 연구원 등록</div>
+          <div style="font-size:20px">이름을 입력하세요</div>
+          <input type="text" id="name-input" placeholder="이름을 입력하세요" maxlength="10" />
+          <button id="name-confirm">확인</button>
+        </div>
+        <div id="interact-hint"></div>
+        <div id="clue-popup">
+          <div id="clue-popup-title" style="font-size:13px;color:#4af;margin-bottom:4px">단서 획득</div>
+          <div id="clue-popup-text"></div>
+        </div>
+        <div id="sim-overlay"></div>
+        <div id="rankup-banner"></div>
+        <!-- 정상 분열 데이터 팝업 -->
+        <div id="normal-gene-popup" style="
+          display:none; position:absolute; inset:0;
+          background:rgba(0,0,0,0.82); z-index:90;
+          align-items:center; justify-content:center; flex-direction:column; gap:14px;">
+          <img src="assets/objects/normal_gene.png" style="
+            max-width:88%; max-height:80vh;
+            border:2px solid #2a8a4a; border-radius:8px;
+            box-shadow:0 0 24px rgba(0,200,80,0.3);" />
+          <button onclick="document.getElementById('normal-gene-popup').style.display='none'" style="
+            background:#0d2e1a; border:1px solid #2a8a4a; color:#aef;
+            padding:10px 32px; font-size:15px; border-radius:6px; cursor:pointer;">
+            ✕ 닫기
+          </button>
+        </div>
+      </div>
+
+      <div id="hud-right">
+        <div style="font-size:11px;color:#89a;margin-bottom:4px">AI 멘토</div>
+        <div id="mentor-name" style="font-size:14px;font-weight:bold;color:#4af;margin-bottom:6px">이준혁 선배</div>
+        <div id="mentor-bubble" style="background:#0a1a2a;border:1px solid #2a4a6a;border-radius:6px;padding:10px;font-size:13px;min-height:80px;max-height:240px;overflow-y:auto;color:#cde;line-height:1.5;scrollbar-width:thin;scrollbar-color:#2a4a6a #0a1a2a">
+          안녕하세요! 모르는 게 있으면 언제든 물어봐요.
+        </div>
+        <button id="btn-hint" style="background:#1a3a5a;border:1px solid #4af;color:#eef;padding:8px;border-radius:4px;cursor:pointer;font-size:13px">
+          💡 힌트 요청
+        </button>
+        <button id="btn-explain" style="background:#1a3a5a;border:1px solid #4af;color:#eef;padding:8px;border-radius:4px;cursor:pointer;font-size:13px">
+          📖 원리 설명
+        </button>
+        <button id="btn-normal-gene" style="display:none;background:#0d2e1a;border:1px solid #2a8a4a;color:#aef;padding:8px;border-radius:4px;cursor:pointer;font-size:13px">
+          🧬 정상 분열 데이터 열람
+        </button>
+        <div style="margin-top:auto">
+          <div style="font-size:11px;color:#89a;margin-bottom:4px">방 현황</div>
+          <div id="room-status" style="font-size:12px;color:#cde;line-height:1.8">
+            <div id="room1-status">🔒 1번방 — 비분리 분석</div>
+            <div id="room2-status">🔒 2번방 — 가계도·핵형</div>
+            <div id="room3-status">🔒 3번방 — CRISPR 윤리</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

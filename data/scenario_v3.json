@@ -1,0 +1,635 @@
+{
+  "game": {
+    "title": "유전연구소",
+    "version": "3.0",
+    "playerName": "[NAME]"
+  },
+  "characters": {
+    "player": {
+      "id": "player",
+      "name": "[NAME]",
+      "role": "인턴 연구원",
+      "gender": "female",
+      "sprite": "assets/characters/player_sprite.png"
+    },
+    "junho": {
+      "id": "junho",
+      "name": "이준혁",
+      "role": "수석 연구원",
+      "sprite": "assets/characters/junho_sprite.png"
+    },
+    "seoa": {
+      "id": "seoa",
+      "name": "최서아 소장",
+      "role": "선임 연구원 / 연구소장",
+      "sprite": "assets/characters/seoa_sprite.png"
+    },
+    "system": {
+      "id": "system",
+      "name": "시스템 AI",
+      "sprite": null
+    }
+  },
+  "scenes": [
+
+    {
+      "id": "prologue_nameInput",
+      "type": "nameInput",
+      "background": "assets/backgrounds/black.png",
+      "dialogues": [
+        { "character": "system", "text": "유전연구소에 오신 걸 환영합니다.", "effect": "typewriter" },
+        { "character": "system", "text": "먼저 당신의 이름을 알려주세요.", "effect": "typewriter" }
+      ],
+      "input": { "type": "text", "placeholder": "이름을 입력하세요", "saveAs": "playerName" },
+      "next": "prologue_afterName"
+    },
+
+    {
+      "id": "prologue_afterName",
+      "type": "dialogue",
+      "background": "assets/backgrounds/black.png",
+      "dialogues": [
+        { "character": "system", "text": "[NAME]. 좋은 이름이네요.", "effect": "typewriter" },
+        { "character": "system", "text": "오늘부터 당신은 유전연구소 소속 인턴 연구원입니다.", "effect": "typewriter" }
+      ],
+      "screenEffect": "fadeIn",
+      "next": "ch1_lobby"
+    },
+
+    {
+      "id": "ch1_lobby",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "bgm": "assets/bgm/morning_calm.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "center", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "player", "type": "monologue", "text": "…생각보다 크다." },
+        { "character": "player", "type": "monologue", "text": "유전연구소. 유전질환 연구 분야에서 국내 손에 꼽히는 곳. 내가 여기 인턴으로 붙을 줄은 진짜 몰랐는데." },
+        { "character": "player", "type": "monologue", "text": "근데 왜 아무도 없지? 내가 너무 일찍 온 건가…" }
+      ],
+      "next": "ch1_junho_enters"
+    },
+
+    {
+      "id": "ch1_junho_enters",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "sfx": "assets/sfx/elevator_open.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "right", "animation": "walk", "enterFrom": "right" }
+      ],
+      "dialogues": [
+        { "character": "junho", "text": "어, 벌써 왔어요? 나보다 일찍 오네." },
+        { "character": "player", "text": "아, 안녕하세요. 저 오늘부터 인턴으로…" },
+        { "character": "junho", "text": "알아요, [NAME]씨 맞죠? 저 수석 연구원 이준혁이에요. 그냥 선배라고 불러요." },
+        { "character": "junho", "text": "아메리카노 괜찮아요? 첫날엔 긴장해서 입 바르는 사람들이 많아서." },
+        { "character": "player", "text": "아, 감사합니다." },
+        { "character": "player", "type": "monologue", "text": "…생각보다 편한 사람이다." },
+        { "character": "junho", "text": "소장님은 곧 오실 거예요. 일단 앉아서 기다려요." }
+      ],
+      "next": "ch1_seoa_enters"
+    },
+
+    {
+      "id": "ch1_seoa_enters",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "sfx": "assets/sfx/footsteps.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "center", "animation": "idle" },
+        { "character": "seoa", "position": "right", "animation": "walk", "enterFrom": "right" }
+      ],
+      "dialogues": [
+        { "character": "seoa", "text": "왔군요, [NAME]씨." },
+        { "character": "player", "text": "네, 안녕하세요 소장님." },
+        { "character": "seoa", "text": "긴장했어요? 표정이 좀 굳었네.", "expression": "smile" },
+        { "character": "player", "text": "조금요." },
+        { "character": "seoa", "text": "괜찮아요. 여기 처음 온 사람치고 안 긴장한 사람 없었어요. 이준혁 선배도 첫날에 실험복을 거꾸로 입고 왔었는데." },
+        { "character": "junho", "text": "…소장님, 그건 굳이 말씀 안 하셔도.", "expression": "embarrassed" },
+        { "character": "player", "type": "monologue", "text": "ㅋ…" },
+        { "character": "seoa", "text": "자, 그럼 연구소 소개를 해드려야 하는데 — 오늘 상황이 좀 달라졌어요." }
+      ],
+      "next": "ch1_alarm"
+    },
+
+    {
+      "id": "ch1_alarm",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_alarm.png",
+      "sfx": "assets/sfx/alarm.mp3",
+      "screenEffect": "redFlash",
+      "characters_on_screen": [
+        { "character": "player", "position": "left" },
+        { "character": "junho", "position": "center" },
+        { "character": "seoa", "position": "right" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "경고. 메인 데이터베이스 오류 감지. 전 구역 보안 잠금 활성화.", "effect": "glitch" },
+        { "character": "player", "text": "…네?" },
+        { "character": "junho", "text": "또?" },
+        { "character": "seoa", "text": "새벽부터 이상 신호가 있긴 했는데 — 결국 터졌네요.", "expression": "calm" },
+        { "character": "player", "text": "저기, 혹시 지금 저희…" },
+        { "character": "junho", "text": "네. 갇혔어요." },
+        { "character": "player", "type": "monologue", "text": "첫날부터." },
+        { "character": "seoa", "text": "[NAME]씨, 당황했죠?" },
+        { "character": "player", "text": "조금요. 아니, 많이요." },
+        { "character": "seoa", "text": "솔직하네요. 좋아요. 사실 이게 나쁜 상황만은 아니에요. 잠금 해제 조건이 — 손상된 유전 데이터를 직접 분석해서 복구하는 거거든요.", "expression": "smile" },
+        { "character": "junho", "text": "그게 마침 [NAME]씨가 배워야 할 내용이랑 딱 맞아요." },
+        { "character": "player", "type": "monologue", "text": "…이게 우연이 아닌 것 같은 건 기분 탓인가." },
+        { "character": "seoa", "text": "할 수 있겠어요?" }
+      ],
+      "next": "ch1_choice"
+    },
+
+    {
+      "id": "ch1_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/lobby_alarm.png",
+      "prompt": "",
+      "choices": [
+        {
+          "text": "해보겠습니다.",
+          "response": { "character": "seoa", "text": "역시. 그 눈빛이 마음에 들어요." },
+          "next": "room1_intro"
+        },
+        {
+          "text": "솔직히 자신은 없는데요…",
+          "response": { "character": "junho", "text": "괜찮아요. 제가 옆에서 같이 볼게요. 혼자 하는 거 아니에요." },
+          "next": "room1_intro"
+        }
+      ]
+    },
+
+    {
+      "id": "room1_intro",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room1.png",
+      "bgm": "assets/bgm/tense_loop.mp3",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "구역 1 미션. 손상된 생식세포 데이터를 분석하라. 비분리 오류 유형을 판별해야 잠금이 해제된다. 분석 대상인 모세포의 대립유전자형은 Aa이다. 분열 과정 중 발생한 메커니즘 왜곡을 규명하라.", "effect": "glitch" },
+        { "character": "player", "type": "monologue", "text": "생식세포 데이터… 감수분열이랑 관련된 건가." },
+        { "character": "junho", "text": "[NAME]씨, 일단 저 데이터 봐요." },
+        { "character": "junho", "text": "원래 Aa 유전자형을 가진 하나의 모세포가 정상적으로 감수분열을 마치면 4개의 생식세포는 A, A, a, a를 하나씩 나눠가져야 해요. 근데 이 두 그룹은 뭔가 잘못됐네요. 먼저 그룹 A 데이터부터 볼까요? 뭔가 이상하죠?" }
+      ],
+      "next": "room1_explore"
+    },
+
+    {
+      "id": "room1_explore",
+      "type": "explore",
+      "roomId": 1,
+      "background": "assets/backgrounds/lab_room1.png",
+      "timer": 900,
+      "objects": [
+        {
+          "id": "obj_groupA",
+          "label": "생식세포 그룹 A 데이터",
+          "asset": "obj_monitor",
+          "clue": {
+            "title": "그룹 A 데이터",
+            "content": "Aa / Aa / 0 / 0 — 서로 다른 대립유전자가 한 생식세포에 들어있음"
+          },
+          "interaction": "click_highlight",
+          "highlightTarget": "Aa 부분",
+          "onClickDialogue": [
+            { "character": "player", "text": "아, 그룹 A의 생식세포에는 A와 a가 분리되지 않고 한 세포에 같이 들어있네요? 원래 따로 찢어졌어야 할 염색체들이 안 떨어진 건가요?" },
+            { "character": "junho", "text": "어느 분열에서 잘못됐는지 알기 위해 감수분열 중 염색체 비분리에 대한 단서를 찾아봅시다. 생식세포가 정상적으로 감수분열할 때의 데이터와 비교하고 싶다면 정상 분열 데이터 열람을 클릭하세요." }
+          ]
+        },
+        {
+          "id": "obj_timeline",
+          "label": "감수분열 타임라인",
+          "asset": "obj_panel",
+          "clue": {
+            "title": "단서 — 타임라인 3단계",
+            "content": "제1분열 후기: 상동염색체가 분리됐어야 하는 시점에서 비분리 발생"
+          },
+          "interaction": "timeline_slider"
+        },
+        {
+          "id": "obj_groupB",
+          "label": "생식세포 그룹 B 데이터",
+          "asset": "obj_monitor2",
+          "clue": {
+            "title": "그룹 B 데이터",
+            "content": "A / A / aa / 0 — 동일한 복제 유전자가 한 생식세포에 들어있음"
+          },
+          "interaction": "click_highlight"
+        }
+      ],
+      "next": "room1_simulation"
+    },
+
+    {
+      "id": "room1_simulation",
+      "type": "simulation",
+      "roomId": 1,
+      "simulationType": "meiosisDivision",
+      "background": "assets/backgrounds/lab_room1.png",
+      "timer": 900,
+      "data": {
+        "motherGenotype": "Aa",
+        "groupA": ["Aa", "Aa", "0", "0"],
+        "groupB": ["A", "A", "aa", "0"],
+        "correctAnswers": {
+          "groupA": "1분열",
+          "groupB": "2분열"
+        },
+        "chromosomeAssets": {
+          "A": "assets/chromosomes/chrom_A.png",
+          "a": "assets/chromosomes/chrom_a.png",
+          "Aa": "assets/chromosomes/chrom_Aa.png",
+          "aa": "assets/chromosomes/chrom_aa.png",
+          "empty": "assets/chromosomes/chrom_empty.png"
+        },
+        "timelineStages": [
+          { "step": 0, "label": "DNA 복제 완료 — 4개 염색분체 (2쌍)" },
+          { "step": 1, "label": "제1분열 전기 — 2가 염색체 형성" },
+          { "step": 2, "label": "제1분열 중기 — 적도판 배열" },
+          { "step": 3, "label": "제1분열 후기 — 상동염색체 분리 (핵심!)", "triggerClue": true },
+          { "step": 4, "label": "제2분열 전기 — 자매염색분체 준비" },
+          { "step": 5, "label": "제2분열 후기 — 자매염색분체 분리 (핵심!)", "triggerClue": true },
+          { "step": 6, "label": "생식세포 완성 — A, A, a, a" }
+        ]
+      },
+      "ui": {
+        "groupAChoices": ["상동염색체 비분리 (제1분열)", "자매염색분체 비분리 (제2분열)"],
+        "groupBChoices": ["상동염색체 비분리 (제1분열)", "자매염색분체 비분리 (제2분열)"]
+      },
+      "feedbacks": {
+        "groupA_wrong_2분열": [
+          { "character": "junho", "text": "잠깐, 다시 봐요. Aa가 같이 있다는 건 — 서로 다른 대립유전자가 한 생식세포에 들어간 거예요. 상동염색체가 분리됐을까요, 안 됐을까요?" },
+          { "character": "player", "type": "monologue", "text": "…안 됐으니까 같이 있는 거지. 그럼 제1분열이 맞는데." },
+          { "character": "junho", "text": "그렇죠. 제1분열에서 상동염색체가 같이 이동해버린 거예요." }
+        ],
+        "groupA_correct": [
+          { "character": "seoa", "type": "intercom", "text": "잘 보고 있네요, [NAME]씨. 그럼 그룹 B는요?" }
+        ],
+        "groupB_wrong_1분열": [
+          { "character": "junho", "text": "잠깐, 데이터를 다시 차분히 봐요. aa가 같이 있다는 건 — 완전히 똑같은 복제본 유전자가 한 생식세포에 들어간 거예요. 복제된 자매염색분체가 분리됐을까요, 안 됐을까요?" },
+          { "character": "player", "type": "monologue", "text": "…자매염색분체가 분리되는 시기는 감수 제2분열이니까… 그럼 제2분열이 맞겠군." }
+        ],
+        "groupB_correct": [
+          { "character": "seoa", "type": "intercom", "text": "맞아요. 스스로 찾아냈네요." }
+        ],
+        "allCorrect": [
+          { "character": "system", "text": "분석 정확도 100%. 구역 1 잠금 해제.", "sfx": "assets/sfx/door_unlock.mp3", "screenEffect": "greenFlash" },
+          { "character": "player", "type": "monologue", "text": "…됐다." },
+          { "character": "junho", "text": "잘했어요, [NAME]씨.", "expression": "smile" },
+          { "character": "seoa", "type": "intercom", "text": "역시. 첫 관문 통과예요." },
+          { "character": "junho", "text": "정리하자면 — 감수 제1분열 비분리 상황에는 부모에게서 받은 상동염색체가 통째로 같이 움직이기 때문에, 생식세포에 서로 다른 대립유전자(Aa)가 쌍으로 들어가게 돼요. 반면에 감수 제2분열 비분리는 복제된 자매염색분체가 분리되지 않은 거라, 생식세포에 동일한 유전자(AA나 aa)가 복제된 채로 겹쳐서 나오게 되는 거죠." },
+          { "character": "player", "text": "직접 찾으니까 확실히 기억에 남네요." },
+          { "character": "junho", "text": "그게 포인트예요." }
+        ]
+      },
+      "next": "room1_clear"
+    },
+
+    {
+      "id": "room1_clear",
+      "type": "dialogue",
+      "background": "assets/backgrounds/bg_room1_1.png",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "분석 정확도 100%. 구역 1 잠금 해제." },
+        { "character": "player", "type": "monologue", "text": "…됐다." },
+        { "character": "junho", "text": "잘했어요, [NAME]씨." },
+        { "character": "seoa", "text": "역시. 첫 관문 통과예요." },
+        { "character": "junho", "text": "정리하자면 — 감수 제1분열 비분리 상황에는 부모에게서 받은 상동염색체가 통째로 같이 움직이기 때문에, 생식세포에 서로 다른 대립유전자(Aa)가 쌍으로 들어가게 돼요. 반면에 감수 제2분열 비분리는 복제된 자매염색분체가 분리되지 않은 거라, 생식세포에 동일한 유전자(AA나 aa)가 복제된 채로 겹쳐서 나오게 되는 거죠." },
+        { "character": "player", "text": "직접 찾으니까 확실히 기억에 남네요." },
+        { "character": "junho", "text": "그게 포인트예요." },
+        { "character": "player", "type": "monologue", "text": "주니어 연구원. 갇혀있는 동안 승진이라니 — 뭔가 이상하지만 나쁘지 않다.", "rankUp": { "to": "주니어 연구원", "message": "주니어 연구원으로 승급했습니다!" } }
+      ],
+      "next": "room2_intro"
+    },
+
+    {
+      "id": "room2_intro",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room2.png",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" },
+        { "character": "seoa", "position": "center", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "구역 2 미션. 손상된 가계도 데이터를 복구하라. 유전 방식을 판별하고 핵형 이상을 찾아내야 한다.", "effect": "glitch" },
+        { "character": "player", "text": "가계도 분석이랑 핵형 분석을 같이요?" },
+        { "character": "junho", "text": "동시에 보면 서로 힌트가 돼요. 가계도에서 유전 방식 추론하고, 핵형으로 염색체 수 확인하는 거예요." },
+        { "character": "seoa", "text": "[NAME]씨, 가계도 분석은 패턴 찾는 게 핵심이에요. 발현된 사람들의 위치를 보고 — 우성인지 열성인지, 상염색체인지 성염색체인지 좁혀나가는 거죠." },
+        { "character": "player", "text": "추리 같네요." },
+        { "character": "seoa", "text": "맞아요. 과학이 결국 추리거든요.", "expression": "smile" }
+      ],
+      "next": "room2_pedigree"
+    },
+
+    {
+      "id": "room2_pedigree",
+      "type": "simulation",
+      "roomId": 2,
+      "simulationType": "pedigreeAnalysis",
+      "background": "assets/backgrounds/lab_room2.png",
+      "data": {
+        "title": "적록색맹 가계도 분석",
+        "description": "정상 표현형인 부모로부터 클라인펠터(XXY) + 색맹(열성)인 아들이 태어난 상황",
+        "pedigree": {
+          "father": { "shape": "square", "phenotype": "normal", "color": "white", "genotype": "X^R Y" },
+          "mother": { "shape": "circle", "phenotype": "normal", "color": "white", "genotype": "X^R X^r" },
+          "son": { "shape": "square", "phenotype": "colorblind", "color": "black", "genotype": "X^r X^r Y" }
+        },
+        "displayGenotype": false,
+        "colorScheme": { "normal": "white", "colorblind": "black" }
+      },
+      "steps": [
+        {
+          "id": "step1_colorblind_source",
+          "question": "아들이 가진 색맹 유전자(Xr)는 어느 부모님으로부터 물려받은 걸까요?",
+          "type": "choice",
+          "choices": ["아버지", "어머니"],
+          "correct": "어머니",
+          "intro": [
+            { "character": "player", "type": "monologue", "text": "부모가 둘 다 정상인데 자식이 적록 색맹이 발현됐다. 색맹은 X 염색체 연관 열성 유전이니까 유전자 기호로는 'r'이겠지. 그렇다면 정상 부모 사이에서 어떻게 색맹 아들이 태어난 거지? 그리고…" },
+            { "character": "junho", "text": "좋은 분석이에요, [NAME]씨. 그렇다면 아들이 가진 이 열성 색맹 유전자(Xr)는 어느 부모님으로부터 물려받은 걸까요?" }
+          ],
+          "feedbacks": {
+            "wrong_아버지": [
+              { "character": "junho", "text": "잠깐만요, [NAME]씨! 아버지는 적록 색맹이 아닌 정상(X^R Y)이시잖아요. 아버지한테는 애초에 색맹 유전자(X^r)가 없어요. 그리고 결정적으로... 아버지가 '아들'에게 물려주는 건 X 염색체일까요, Y 염색체일까요?" },
+              { "character": "player", "type": "monologue", "text": "아! 남자인 아들이 태어나려면 아버지한테서는 무조건 Y 염색체를 받아야 하잖아. 그럼 아들이 가진 X 염색체는 아버지한테서 올 수가 없구나…!" },
+              { "character": "player", "text": "죄송해요, 선배! 제가 잠시 착각했어요. 아버지는 아들에게 Y 염색체만 주니까, 아들이 가진 색맹 유전자(Xr)는 아버지한테서 올 수가 없네요. 정답은 어머니예요!" }
+            ],
+            "correct_어머니": [
+              { "character": "junho", "text": "정답이에요! 아버지는 정상(X^R Y)이라 색맹 유전자가 없고 아들에게는 Y만 주니까, 아들이 가진 색맹 유전자(X^r)는 무조건 어머니에게서 받아야 하죠. 즉, 어머니는 정상이지만 색맹 유전자를 숨기고 있는 보인자(X^R X^r)였던 거예요." }
+            ]
+          }
+        },
+        {
+          "id": "step1_5_normal_son",
+          "type": "dialogue_only",
+          "dialogues": [
+            { "character": "player", "text": "그렇군요. 그럼 이 아들은 엄마에게 Xr을 받고, 아빠에게 Y를 받아서 태어난 평범한 색맹 아들(X^r Y)인 건가요?" },
+            { "character": "seoa", "type": "intercom", "text": "자, 과연 그럴까요? [NAME]씨, 방금 들어온 환자 X의 정밀 세포 검사지에서 '핵형 데이터' 스크린을 한번 켜보세요. 뭔가 아주 기묘한 점이 발견될 겁니다." }
+          ]
+        },
+        {
+          "id": "step2_karyotype",
+          "question": "핵형 데이터를 보고 어떤 유전질환인지 판별하세요.",
+          "type": "choice",
+          "karyotypeAsset": "assets/images/karyotype_47XXY.png",
+          "choices": ["다운 증후군이네요.", "클라인펠터 증후군이네요."],
+          "correct": "클라인펠터 증후군이네요.",
+          "intro": [
+            { "character": "player", "text": "염색체 수가 47개네요. 정상은 46개인데. 분명 하나가 더 많은 비분리 핵형이에요." },
+            { "character": "seoa", "text": "비분리 때문에 생식세포에 염색체가 하나 더 들어간 거겠죠. 어느 염색체가 문제인지 보여요?" }
+          ],
+          "feedbacks": {
+            "wrong_다운증후군": [
+              { "character": "junho", "text": "음, 다운 증후군도 염색체 수가 47개인 대표적인 비분리 질환이 맞아요. 하지만 화면에서 21번 염색체를 한번 클릭해 볼래요? 몇 개가 놓여 있죠?" },
+              { "character": "player", "type": "monologue", "text": "어... 21번 염색체는 정상적으로 2개밖에 없잖아? 다운 증후군이라면 21번이 3개여야 하는데... 그럼 다운 증후군이 아니네." },
+              { "character": "junho", "text": "맞아요. 그렇다면 스크롤을 맨 아래로 내려서 성염색체(23번) 자리를 한번 보세요. 염색체의 구성이 어떻게 되어 있죠?" },
+              { "character": "player", "text": "성염색체 자리에 염색체가 X, X, Y... 이렇게 3개가 모여 있어요! 그럼 성염색체 이상이군요. 아, 정답은 클라인펠터 증후군이에요!" }
+            ],
+            "correct_클라인펠터": [
+              { "character": "junho", "text": "정확해요! 21번 상염색체는 아주 정상적으로 2개이지만, 23번 성염색체 자리에 X 염색체가 하나 더 추가되어 XXY 형태를 띠고 있어요. 이게 바로 성염색체 비분리로 인한 클라인펠터 증후군의 전형적인 핵형이랍니다." },
+              { "character": "seoa", "text": "[NAME]씨, 교과서에서 숫자로만 봤던 걸 — 지금 데이터로 직접 보고 있는 거예요." },
+              { "character": "player", "type": "monologue", "text": "…실제로 보니까 느낌이 다르다." }
+            ]
+          }
+        },
+        {
+          "id": "step3_genotype",
+          "question": "이 아들의 성염색체 유전자형은 구체적으로 어떻게 표기해야 할까요?",
+          "type": "choice",
+          "choices": ["X^R X^r Y", "X^r Y", "X^r X^r Y"],
+          "correct": "X^r X^r Y",
+          "intro": [
+            { "character": "junho", "text": "자, 그럼 방금 해결한 1단계와 이 2단계의 단서를 하나로 합쳐볼 시간이에요, [NAME]씨. 머릿속으로 두 단서를 결합해봐요." },
+            { "character": "player", "type": "monologue", "text": "잠깐만... 아까 1단계에서 아들은 적록 색맹(r)이라서 X 염색체에 전부 색맹 유전자(r)가 있어야 한다고 했어. 그런데 방금 핵형 분석에서 아들의 성염색체 구성이 XXY 라는 걸 알아냈잖아?" },
+            { "character": "junho", "text": "그렇다면 이 아들의 성염색체 유전자형은 구체적으로 어떻게 표기해야 할까요?" }
+          ],
+          "feedbacks": {
+            "wrong_X^R X^r Y": [
+              { "character": "junho", "text": "오, 클라인펠터 증후군(XXY)의 구성은 맞췄어요! 하지만 만약 유전자형이 X^R X^r Y 라면, 정상 유전자 R이 색맹 유전자 r에 대해 우성이기 때문에 이 아들의 색맹 표현형은 '정상'이어야 해요. 하지만 이 아들은 '적록 색맹'이 발현되었잖아요?" },
+              { "character": "player", "type": "monologue", "text": "아! 색맹은 열성이라서 가지고 있는 모든 X 염색체에 색맹 유전자(r)가 있어야만 겉으로 나타나는구나. 그럼 정상인 R이 섞여 있으면 안 되겠네." }
+            ],
+            "wrong_X^r Y": [
+              { "character": "junho", "text": "그건 일반적인 '적록 색맹 남성'의 정상적인 유전자형이에요. 하지만 방금 우리가 2단계에서 확인한 환자 X의 성염색체 개수가 어땠나요? X 염색체가 하나 더 많았죠?" },
+              { "character": "player", "type": "monologue", "text": "아차, 아들은 클라인펠터 증후군이라서 성염색체가 XXY여야 해. X^r Y는 X 염색체가 하나뿐이라 조건에 맞지 않아." }
+            ],
+            "correct_X^r X^r Y": [
+              { "character": "player", "text": "그렇다면... 이 아들의 성염색체 유전자형은 그냥 X^r Y가 아니라, X 염색체 2개 모두에 색맹 유전자가 얹어진 X^r X^r Y인 거네요!" },
+              { "character": "junho", "text": "소름 돋는 추론이에요! 맞아요, 성염색체 구성은 XXY이면서 동시에 적록 색맹이 나타나려면, 가지고 있는 두 개의 X 염색체 모두에 색맹 유전자가 얹어진 X^r X^r Y 형태가 되어야만 하죠!", "expression": "excited" },
+              { "character": "seoa", "text": "자, 이제 이 미스터리를 풀어낼 최종 마스터 키의 모양이 완성되었네요. 마지막 단계로 가볼까요?" }
+            ]
+          }
+        },
+        {
+          "id": "step4_hypothesis",
+          "question": "환자 X(X^r X^r Y)가 태어난 정확한 비분리 메커니즘은?",
+          "type": "choice_simulation",
+          "description": "세 가지 비분리 시나리오 가설을 선택해 시뮬레이션할 수 있는 '가설 검증 시뮬레이터'",
+          "intro": [
+            { "character": "seoa", "text": "환자 X의 유전자형은 X^r X^r Y로 밝혀졌습니다. 그렇다면 이 비정상적인 유전자 구성은 부모 중 누구의, 몇 분열 비분리로 인해 생성된 난자와 정자가 결합하여 태어난 걸까요? 세 가지 가설을 시뮬레이터로 하나씩 검증하고 정답 가설을 최종 확정해 보세요." }
+          ],
+          "choices": [
+            {
+              "id": "hypothesisA",
+              "text": "가설 A: 아버지(X^R Y)의 감수분열 중 성염색체 비분리가 발생했다.",
+              "correct": false,
+              "animation": "father_nondisjunction",
+              "result_genotype": "X^R X^r Y → 정상 표현형",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "아... 아버지가 비분리를 일으켰다면 성염색체로 X^R 과 Y를 동시에 가진 비정상 정자가 만들어져. 이 정자가 어머니의 정상 난자(X^r)와 수정되면 아들의 유전자형은 X^R X^r Y 가 되네. 하지만 이러면 정상 유전자 R 때문에 아들의 눈이 정상이어야 하잖아." },
+                { "character": "junho", "text": "맞아요. 아버지가 원인이라면 절대로 아들에게 색맹 유전자만 두 개(X^r X^r)를 중복해서 전해줄 수가 없어요. 따라서 가설 A는 모순입니다!" }
+              ]
+            },
+            {
+              "id": "hypothesisB",
+              "text": "가설 B: 어머니(X^R X^r)의 감수 1분열 중 성염색체 비분리가 발생했다.",
+              "correct": false,
+              "animation": "mother_meiosis1_nondisjunction",
+              "result_genotype": "X^R X^r Y → 정상 표현형",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "어머니의 감수 1분열 비분리라면... 감수 1분열은 서로 다른 상동염색체가 찢어지는 단계잖아? 여기서 비분리가 일어나면 서로 다른 대립유전자가 한 난자에 다 들어오니까 난자의 유전자형은 X^R X^r이 될 거야. 정상 정자 Y와 만나면 자녀는 X^R X^r Y가 되네." },
+                { "character": "seoa", "text": "그렇죠. X^R X^r Y 역시 아들의 실제 적록 색맹 표현형을 설명할 수 없으므로 가설 B 역시 기각됩니다!" }
+              ]
+            },
+            {
+              "id": "hypothesisC",
+              "text": "가설 C: 어머니(X^R X^r)의 감수 2분열 중 성염색체 비분리가 발생했다.",
+              "correct": true,
+              "animation": "mother_meiosis2_nondisjunction",
+              "result_genotype": "X^r X^r Y → 색맹 표현형 ✓",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "어머니의 감수 2분열 오류구나! 1분열에서 정상적으로 헤어진 엄마의 X^r 염색체가 2분열에서 자매염색분체를 정상적으로 찢지 못하고 통째로 난자로 들어가 버린 거야. 복제본끼리 안 헤어졌으니까 결국 동일한 유전자 구성인 X^r X^r 난자가 만들어진 거지! 여기에 아빠의 정상 Y 정자가 결합하면서 마침내 X^r X^r Y가 완성되는구나!" },
+                { "character": "junho", "text": "완벽해요! 1번방에서 배운 '똑같은 유전자 복제본(aa 또는 X^r X^r)이 분리되지 못한 것은 자매염색분체 오류인 감수 2분열 비분리 때문이다'라는 원리가 가계도 분석을 통해 아주 아름답게 증명되었네요!", "expression": "excited" },
+                { "character": "seoa", "text": "참 잘했어요, [NAME]씨. 과학적 오류에 부딪혔을 때 한 단계 물러서서 가설을 수립하고, 데이터를 대조하여 스스로 모순을 기각해나가는 태도. 이것이 바로 우리가 길러내고 싶었던 위대한 과학자의 눈빛이랍니다." }
+              ]
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        { "character": "system", "text": "가설 검증 100% 일치. 환자 X의 가계도 복구 성공. 구역 2 잠금 해제.", "screenEffect": "greenFlash", "sfx": "assets/sfx/door_unlock.mp3" },
+        { "character": "junho", "text": "두 개 동시에 해냈네요. 잘했어요, [NAME]씨." },
+        { "character": "player", "text": "선배 덕분이에요." },
+        { "character": "junho", "text": "아니요. 저는 질문만 했어요. 찾은 건 [NAME]씨예요." },
+        { "character": "seoa", "text": "이준혁 선배 말이 맞아요. 답을 알려줬으면 기억에 안 남아요. 스스로 찾은 건 절대 안 잊어버리거든요." }
+      ],
+      "rankUp": { "from": "주니어 연구원", "to": "시니어 연구원", "message": "시니어 연구원으로 승급했습니다!" },
+      "monologue_after": "시니어 연구원. 반나절 만에.",
+      "next": "room2_to_room3"
+    },
+
+    {
+      "id": "room2_to_room3",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room2.png",
+      "dialogues": [
+        { "character": "junho", "text": "마지막 방만 남았어요." },
+        { "character": "player", "text": "마스터룸이요?" },
+        { "character": "seoa", "text": "거기서는 — 제가 직접 볼게요.", "expression": "serious" }
+      ],
+      "next": "room3_enter"
+    },
+
+    {
+      "id": "room3_enter",
+      "type": "dialogue",
+      "background": "assets/backgrounds/master_room.png",
+      "bgm": "assets/bgm/grand_theme.mp3",
+      "characters_on_screen": [
+        { "character": "seoa", "position": "left", "animation": "idle", "flipX": true },
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "최종 구역 진입 완료. 수석 연구원 승인 코드 획득을 위한 마지막 단계: '유전학 지식의 사회적 책임과 메타인지적 윤리 분석'을 가동합니다.", "effect": "glitch" },
+        { "character": "player", "text": "분위기가 완전 달라졌네요." },
+        { "character": "seoa", "text": "유전병의 비분리 메커니즘을 규명하고 가계도를 밝혀내는 것은 '위대한 첫걸음'입니다. 하지만 우리 과학자들에게는 그보다 훨씬 무겁고 중요한 질문이 항상 뒤따라요." },
+        { "character": "player", "text": "무거운 질문이요?" },
+        { "character": "seoa", "text": "맞아요. 바로 '우리가 알게 된 지식을 인류를 위해 어디까지 사용해야 하는가?'라는 질문이죠. [NAME]씨, CRISPR-Cas9 유전자 가위 기술에 대해 들어본 적 있나요?" },
+        { "character": "player", "text": "네, 특정 DNA 염기서열을 찾아내서 정교하게 잘라내고 편집하는 혁신적인 유전공학 기술로 알고 있어요. 유전질환의 근본적인 치료법이 될 수 있다고 해서 주목받고 있잖아요." },
+        { "character": "seoa", "text": "맞아요. 아주 강력하고 위대한 기술이죠. 하지만 바로 그 강력함 때문에 우리는 질문을 던져야만 해요." },
+        { "character": "system", "text": "케이스 1. 태어날 아이에게 치명적 유전질환이 예상될 때, 수정란 단계에서 유전자를 편집하는 것은 허용되어야 하는가?", "effect": "hologram" },
+        { "character": "player", "type": "monologue", "text": "…치료를 위한 거니까 당연히 좋은 거 아닌가. 고통받을 게 뻔한 아이를 구하는 거잖아. 그런데 소장님과 선배의 눈빛이 무척 진지해. 단순히 '좋다, 나쁘다'로만 답할 수 없는 문제인 걸까?" },
+        { "character": "junho", "text": "단번에 정답을 고르려 하지 마세요. 지식의 사회적 가치는 다각도에서 바라볼 때 비로소 그 경계가 보이니까요. [NAME]씨가 생각하는 윤리적 정당성의 무게는 어디에 실려 있나요?" },
+        { "character": "seoa", "text": "수정란을 편집한다는 건, 그 사람이 태어나기 전에 — 동의 없이 유전자를 바꾸는 거예요. 그리고 그 변화는 그 사람의 자녀한테도 이어지죠." },
+        { "character": "player", "text": "…동의 없이." },
+        { "character": "seoa", "text": "네. 치료받지 못하면 고통받을 아이를 위한 선택이기도 하지만 — 태어나지도 않은 사람의 미래를 결정하는 것이기도 해요." },
+        { "character": "player", "type": "monologue", "text": "과학이 할 수 있는 것과, 해야 하는 것은 다른 문제구나." }
+      ],
+      "next": "room3_choice"
+    },
+
+    {
+      "id": "room3_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/master_room.png",
+      "prompt": "유전질환 치료 목적의 수정란 유전자 편집, 어떻게 생각하나요?",
+      "choices": [
+        {
+          "text": "선택지 A — 질병의 고통을 미리 예방할 수 있으므로, 치료 목적에 한해서 적극적으로 허용해야 한다.",
+          "tag": "허용",
+          "dialogues": [
+            { "character": "seoa", "text": "예방과 고통 경감이라는 '공리주의적 관점'이군요. 헌신적인 연구자다운 훌륭한 시선이에요. 하지만 [NAME]씨, 여기서 우리는 또 다른 경계선에 부딪히게 돼요." },
+            { "character": "player", "text": "경계선이요...?" },
+            { "character": "seoa", "text": "만약 '고통을 주는 질병 치료'를 위해 수정란 편집을 허용한다면, '치료'와 '인류 능력의 강화'의 경계는 어디라고 생각하나요? 예를 들어, 키를 키우거나, 지능을 올리거나, 노화를 막는 유전자 편집도 고통을 줄이기 위한 '치료'의 영역에 포함될 수 있을까요?" },
+            { "character": "player", "type": "monologue", "text": "아... 고통이 없는 완벽한 인간을 만드는 것과, 질병을 고치는 것의 차이라... 확실히 경계가 애매해질 수 있겠구나. 자칫하면 부유한 사람들만 똑똑하고 완벽한 유전자를 가진 아이를 낳는 '유전적 불평등'으로 이어질지도 몰라." },
+            { "character": "junho", "text": "정확한 통찰이에요. 치료라는 선한 의도가 자칫 사회적 불평등과 인간의 도구화로 이어질 수 있다는 경계를 늘 인지하는 것, 그것이 과학자의 두 번째 눈이랍니다." },
+            { "character": "junho", "text": "정답은 없지만, 그 경계를 계속 고민하는 게 과학자의 역할이기도 해요." }
+          ],
+          "next": "room3_ending"
+        },
+        {
+          "text": "선택지 B — 아직 태어나지 않아 동의를 구할 수 없는 미래 세대의 유전자를 결정하는 것은 허용해서는 안 된다.",
+          "tag": "금지",
+          "dialogues": [
+            { "character": "seoa", "text": "미래 세대의 '자율성'과 '동의권'을 존중하는 숭고한 인간 존엄의 관점이군요. 태어날 아이는 자신의 유전자가 편집되는 것에 동의한 적이 없고, 그 편집된 유전자는 그 아이의 자녀에게도 영원히 이어지니까요." },
+            { "character": "player", "text": "네. 치료라는 명목 하에 한 생명의 본질을 타인이 함부로 재단하는 것은 위험하다고 생각해요." },
+            { "character": "seoa", "text": "아주 묵직한 지적이에요. 그렇다면 반대로 이런 질문은 어떨까요? 과학 기술로 치료할 확실한 기회가 있음에도 부모나 사회가 '동의권'을 이유로 개입하지 않아서 아이가 평생 희귀 유전병의 고통 속에 살아가게 된다면, 그 고통에 대한 책임은 방치한 부모와 사회에 있을까요, 아니면 온전히 그 아이가 짊어져야 할까요?" },
+            { "character": "player", "type": "monologue", "text": "아... 기술을 쓰지 않아서 발생하는 고통에 대해서도 윤리적 책임이 따르는구나. 기술을 사용하는 것도 개입이고, 사용하지 않는 것도 일종의 개입이 될 수 있는 거네... 정말 쉽지 않은 균형점이다." },
+            { "character": "junho", "text": "맞아요. 지식이 존재함에도 행동하지 않는 것 역시 일종의 선택과 책임의 무게를 짊어지게 하죠. 과학자가 내리는 모든 판단 뒤에는 이 거대한 윤리적 무게감이 매달려 있어요." }
+          ],
+          "next": "room3_ending"
+        },
+        {
+          "text": "선택지 C — 원칙적으로는 유보하되, 사회적 합의와 감시를 거친 극소수의 희귀 질환에 한해서만 제한적으로 허용해야 한다.",
+          "tag": "조건부허용",
+          "dialogues": [
+            { "character": "seoa", "text": "규제와 감시 체계를 신뢰하는 합리적인 현실주의적 관점이군요. 과학 기술의 무분별한 폭주를 막으면서도, 고통받는 환자들에게 최소한의 동아줄을 내려주는 조화로운 방법이죠." },
+            { "character": "player", "text": "네. 철저한 법률과 규제기구가 작동한다면 악용을 막을 수 있을 거라고 믿어요." },
+            { "character": "seoa", "text": "그렇다면 [NAME]씨, 그 '엄격한 기준'은 대체 누가 정하고 누가 통제해야 할까요? 과학계일까요, 정부일까요, 아니면 시민 사회일까요? 그리고... 한 국가가 이를 강력히 규제하더라도, 규제가 없는 다른 나라에 가서 비밀리에 유전자 편집 시술을 받고 오는 이른바 '유전 의료 관광' 같은 풍선 효과는 어떻게 감시할 수 있을까요?" },
+            { "character": "player", "type": "monologue", "text": "아... 실제로 2018년에 중국에서 세계 최초로 유전자 가위 편집 아기가 태어났던 사건도 그런 규제의 틈새에서 일어난 일이었지. 한 국가만의 규제로는 전 지구적인 과학의 폭주를 완벽히 통제할 수 없구나." },
+            { "character": "junho", "text": "바로 그거예요. 규제는 법적인 해결책이 될 수 있지만, 완벽한 방패는 될 수 없어요. 결국 가장 중요한 것은 우리 과학자 개개인의 마음속에 있는 '윤리적 나침반'인 셈이죠." },
+            { "character": "junho", "text": "그래서 우리가 이 연구소에서 하는 일이 — 단순한 실험이 아닌 거예요." }
+          ],
+          "next": "room3_ending"
+        }
+      ]
+    },
+
+    {
+      "id": "room3_ending",
+      "type": "dialogue",
+      "background": "assets/backgrounds/master_room.png",
+      "screenEffect": "brighten",
+      "sfx": "assets/sfx/all_unlock.mp3",
+      "dialogues": [
+        { "character": "player", "type": "monologue", "text": "처음엔 그냥 인턴 첫날이었는데." },
+        { "character": "player", "type": "monologue", "text": "갇혔고, 풀었고, 생각했다." },
+        { "character": "player", "type": "monologue", "text": "과학이 이렇게 무거운 거였나." },
+        { "character": "system", "text": "심층 분석 완료. 수석 연구원 승인 코드 획득. 전 구역 잠금 해제.", "effect": "glitch" }
+      ],
+      "next": "ending"
+    },
+
+    {
+      "id": "ending",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_bright.png",
+      "bgm": "assets/bgm/ending_theme.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "center", "animation": "idle" },
+        { "character": "seoa", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "junho", "text": "수고했어요, [NAME]씨. 진짜로.", "expression": "smile" },
+        { "character": "player", "text": "저야말로요. 선배 없었으면 중간에 막혔을 것 같아요." },
+        { "character": "junho", "text": "아니에요. 저는 옆에 있었을 뿐이에요." },
+        { "character": "seoa", "text": "[NAME]씨." },
+        { "character": "player", "text": "네, 소장님." },
+        { "character": "seoa", "text": "오늘 어땠어요?" },
+        { "character": "player", "text": "…생각보다 훨씬 많은 걸 한 것 같아요. 문제를 푼 것보다 — 질문을 하게 된 게 더 큰 것 같고요." },
+        { "character": "seoa", "text": "그거예요. 제가 보고 싶었던 게.", "expression": "smile" },
+        { "character": "seoa", "text": "지식은 가르칠 수 있어요. 근데 스스로 질문하는 사람은 — 가르쳐서 만들어지지 않거든요." },
+        { "character": "player", "type": "monologue", "text": "…첫날이 이럴 줄은 몰랐다." },
+        { "character": "player", "type": "monologue", "text": "근데 내일도 오고 싶다." },
+        { "character": "junho", "text": "내일 제대로 된 연구소 투어 해줄게요. 오늘은 너무 정신없었으니까.", "expression": "smile" },
+        { "character": "player", "text": "감사해요, 선배." },
+        { "character": "seoa", "text": "자, 이제 진짜 퇴근해요. 오늘 하루 — 잘했어요, [NAME]씨." }
+      ],
+      "next": "credits"
+    },
+
+    {
+      "id": "credits",
+      "type": "credits",
+      "rankUp": {
+        "from": "시니어 연구원",
+        "to": "수석 연구원",
+        "message": "🏆 수석 연구원 달성! 모든 구역을 클리어했습니다."
+      },
+      "message": "내일의 연구소가 기대됩니다.",
+      "next": null
+    }
+
+  ]
+}

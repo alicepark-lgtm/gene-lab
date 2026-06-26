@@ -1,0 +1,635 @@
+{
+  "game": {
+    "title": "遗传研究所",
+    "version": "3.0",
+    "playerName": "[NAME]"
+  },
+  "characters": {
+    "player": {
+      "id": "player",
+      "name": "[NAME]",
+      "role": "实习研究员",
+      "gender": "female",
+      "sprite": "assets/characters/player_sprite.png"
+    },
+    "junho": {
+      "id": "junho",
+      "name": "李俊赫",
+      "role": "首席研究员",
+      "sprite": "assets/characters/junho_sprite.png"
+    },
+    "seoa": {
+      "id": "seoa",
+      "name": "崔瑞雅所长",
+      "role": "高级研究员 / 研究所所长",
+      "sprite": "assets/characters/seoa_sprite.png"
+    },
+    "system": {
+      "id": "system",
+      "name": "系统AI",
+      "sprite": null
+    }
+  },
+  "scenes": [
+
+    {
+      "id": "prologue_nameInput",
+      "type": "nameInput",
+      "background": "assets/backgrounds/black.png",
+      "dialogues": [
+        { "character": "system", "text": "欢迎来到遗传研究所。", "effect": "typewriter" },
+        { "character": "system", "text": "请先告诉我你的名字。", "effect": "typewriter" }
+      ],
+      "input": { "type": "text", "placeholder": "请输入你的名字", "saveAs": "playerName" },
+      "next": "prologue_afterName"
+    },
+
+    {
+      "id": "prologue_afterName",
+      "type": "dialogue",
+      "background": "assets/backgrounds/black.png",
+      "dialogues": [
+        { "character": "system", "text": "[NAME]。真是个好名字。", "effect": "typewriter" },
+        { "character": "system", "text": "从今天起，你就是遗传研究所的实习研究员了。", "effect": "typewriter" }
+      ],
+      "screenEffect": "fadeIn",
+      "next": "ch1_lobby"
+    },
+
+    {
+      "id": "ch1_lobby",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "bgm": "assets/bgm/morning_calm.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "center", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "player", "type": "monologue", "text": "……比想象中大多了。" },
+        { "character": "player", "type": "monologue", "text": "遗传研究所。这里是国内遗传疾病研究领域数一数二的地方。我真没想到自己能在这里实习。" },
+        { "character": "player", "type": "monologue", "text": "不过怎么一个人都没有？我来得太早了吗……" }
+      ],
+      "next": "ch1_junho_enters"
+    },
+
+    {
+      "id": "ch1_junho_enters",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "sfx": "assets/sfx/elevator_open.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "right", "animation": "walk", "enterFrom": "right" }
+      ],
+      "dialogues": [
+        { "character": "junho", "text": "哦，你已经来了？比我还早呢。" },
+        { "character": "player", "text": "啊，你好。我是今天开始实习的……" },
+        { "character": "junho", "text": "我知道，你是[NAME]吧？我是首席研究员李俊赫。叫我前辈就行。" },
+        { "character": "junho", "text": "美式咖啡可以吗？第一天大家都容易紧张，不知道喝点什么。" },
+        { "character": "player", "text": "啊，谢谢。" },
+        { "character": "player", "type": "monologue", "text": "……比想象中好相处多了。" },
+        { "character": "junho", "text": "所长马上就来。先坐着等一会儿吧。" }
+      ],
+      "next": "ch1_seoa_enters"
+    },
+
+    {
+      "id": "ch1_seoa_enters",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_morning.png",
+      "sfx": "assets/sfx/footsteps.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "center", "animation": "idle" },
+        { "character": "seoa", "position": "right", "animation": "walk", "enterFrom": "right" }
+      ],
+      "dialogues": [
+        { "character": "seoa", "text": "来了啊，[NAME]。" },
+        { "character": "player", "text": "是的，所长您好。" },
+        { "character": "seoa", "text": "紧张吗？表情有点僵。", "expression": "smile" },
+        { "character": "player", "text": "有一点。" },
+        { "character": "seoa", "text": "没关系。来这里的人，第一天没有不紧张的。李俊赫前辈第一天还把实验服穿反了呢。" },
+        { "character": "junho", "text": "……所长，那件事就不用说了吧。", "expression": "embarrassed" },
+        { "character": "player", "type": "monologue", "text": "哈……" },
+        { "character": "seoa", "text": "好，那我们应该介绍一下研究所——不过今天情况有点不一样了。" }
+      ],
+      "next": "ch1_alarm"
+    },
+
+    {
+      "id": "ch1_alarm",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_alarm.png",
+      "sfx": "assets/sfx/alarm.mp3",
+      "screenEffect": "redFlash",
+      "characters_on_screen": [
+        { "character": "player", "position": "left" },
+        { "character": "junho", "position": "center" },
+        { "character": "seoa", "position": "right" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "警告。检测到主数据库错误。全区安全锁定已激活。", "effect": "glitch" },
+        { "character": "player", "text": "……啊？" },
+        { "character": "junho", "text": "又来了？" },
+        { "character": "seoa", "text": "从凌晨开始就有异常信号——终于还是出事了。", "expression": "calm" },
+        { "character": "player", "text": "那个，我们现在……" },
+        { "character": "junho", "text": "对。被锁住了。" },
+        { "character": "player", "type": "monologue", "text": "第一天就这样。" },
+        { "character": "seoa", "text": "[NAME]，你慌了吧？" },
+        { "character": "player", "text": "有点。不对，很慌。" },
+        { "character": "seoa", "text": "坦诚不错。其实这个情况也不全是坏事。解锁的条件是——直接分析并修复受损的遗传数据。", "expression": "smile" },
+        { "character": "junho", "text": "这正好和[NAME]需要学习的内容完全对上了。" },
+        { "character": "player", "type": "monologue", "text": "……总感觉这不是巧合，是我多想了吗。" },
+        { "character": "seoa", "text": "能做到吗？" }
+      ],
+      "next": "ch1_choice"
+    },
+
+    {
+      "id": "ch1_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/lobby_alarm.png",
+      "prompt": "",
+      "choices": [
+        {
+          "text": "我来试试。",
+          "response": { "character": "seoa", "text": "果然。我就喜欢那个眼神。" },
+          "next": "room1_intro"
+        },
+        {
+          "text": "说实话，我没什么把握……",
+          "response": { "character": "junho", "text": "没关系。我会在旁边一起看的。不是你一个人。" },
+          "next": "room1_intro"
+        }
+      ]
+    },
+
+    {
+      "id": "room1_intro",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room1.png",
+      "bgm": "assets/bgm/tense_loop.mp3",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "第一区任务。分析受损的生殖细胞数据。必须判断非整倍体分裂错误的类型才能解锁。分析对象母细胞的等位基因型为Aa。请查明分裂过程中发生的机制异常。", "effect": "glitch" },
+        { "character": "player", "type": "monologue", "text": "生殖细胞数据……跟减数分裂有关吧。" },
+        { "character": "junho", "text": "[NAME]，先看看那份数据。" },
+        { "character": "junho", "text": "原本，一个基因型为Aa的母细胞正常完成减数分裂后，4个生殖细胞应该各自分到A、A、a、a一个。但这两个组明显出了问题。先看看A组数据？有什么不对劲的地方吧？" }
+      ],
+      "next": "room1_explore"
+    },
+
+    {
+      "id": "room1_explore",
+      "type": "explore",
+      "roomId": 1,
+      "background": "assets/backgrounds/lab_room1.png",
+      "timer": 900,
+      "objects": [
+        {
+          "id": "obj_groupA",
+          "label": "生殖细胞A组数据",
+          "asset": "obj_monitor",
+          "clue": {
+            "title": "A组数据",
+            "content": "Aa / Aa / 0 / 0 — 不同的等位基因进入了同一个生殖细胞"
+          },
+          "interaction": "click_highlight",
+          "highlightTarget": "Aa部分",
+          "onClickDialogue": [
+            { "character": "player", "text": "啊，A组的生殖细胞里A和a没有分离，在同一个细胞里？原本应该分开的染色体没有分开吗？" },
+            { "character": "junho", "text": "为了弄清楚是在哪次分裂出了问题，让我们找一找减数分裂中染色体不分离的线索吧。如果想和正常分裂数据对比，请点击查看正常分裂数据。" }
+          ]
+        },
+        {
+          "id": "obj_timeline",
+          "label": "减数分裂时间轴",
+          "asset": "obj_panel",
+          "clue": {
+            "title": "线索 — 时间轴第3阶段",
+            "content": "减数第一次分裂后期：同源染色体本应分离的时刻发生了不分离"
+          },
+          "interaction": "timeline_slider"
+        },
+        {
+          "id": "obj_groupB",
+          "label": "生殖细胞B组数据",
+          "asset": "obj_monitor2",
+          "clue": {
+            "title": "B组数据",
+            "content": "A / A / aa / 0 — 相同的复制基因进入了同一个生殖细胞"
+          },
+          "interaction": "click_highlight"
+        }
+      ],
+      "next": "room1_simulation"
+    },
+
+    {
+      "id": "room1_simulation",
+      "type": "simulation",
+      "roomId": 1,
+      "simulationType": "meiosisDivision",
+      "background": "assets/backgrounds/lab_room1.png",
+      "timer": 900,
+      "data": {
+        "motherGenotype": "Aa",
+        "groupA": ["Aa", "Aa", "0", "0"],
+        "groupB": ["A", "A", "aa", "0"],
+        "correctAnswers": {
+          "groupA": "1分裂",
+          "groupB": "2分裂"
+        },
+        "chromosomeAssets": {
+          "A": "assets/chromosomes/chrom_A.png",
+          "a": "assets/chromosomes/chrom_a.png",
+          "Aa": "assets/chromosomes/chrom_Aa.png",
+          "aa": "assets/chromosomes/chrom_aa.png",
+          "empty": "assets/chromosomes/chrom_empty.png"
+        },
+        "timelineStages": [
+          { "step": 0, "label": "DNA复制完成 — 4条染色单体（2对）" },
+          { "step": 1, "label": "减数第一次分裂前期 — 二价体形成" },
+          { "step": 2, "label": "减数第一次分裂中期 — 赤道板排列" },
+          { "step": 3, "label": "减数第一次分裂后期 — 同源染色体分离（关键！）", "triggerClue": true },
+          { "step": 4, "label": "减数第二次分裂前期 — 姐妹染色单体准备" },
+          { "step": 5, "label": "减数第二次分裂后期 — 姐妹染色单体分离（关键！）", "triggerClue": true },
+          { "step": 6, "label": "生殖细胞完成 — A、A、a、a" }
+        ]
+      },
+      "ui": {
+        "groupAChoices": ["同源染色体不分离（减数第一次分裂）", "姐妹染色单体不分离（减数第二次分裂）"],
+        "groupBChoices": ["同源染色体不分离（减数第一次分裂）", "姐妹染色单体不分离（减数第二次分裂）"]
+      },
+      "feedbacks": {
+        "groupA_wrong_2분열": [
+          { "character": "junho", "text": "等一下，再看看。Aa在一起——说明不同的等位基因进入了同一个生殖细胞。同源染色体有没有分离？" },
+          { "character": "player", "type": "monologue", "text": "……没分离才会在一起嘛。那应该是第一次分裂出了问题。" },
+          { "character": "junho", "text": "对。减数第一次分裂时，同源染色体一起移动了。" }
+        ],
+        "groupA_correct": [
+          { "character": "seoa", "type": "intercom", "text": "分析得不错，[NAME]。那B组呢？" }
+        ],
+        "groupB_wrong_1분열": [
+          { "character": "junho", "text": "等一下，再仔细看看数据。aa在一起——说明完全相同的复制基因进入了同一个生殖细胞。复制的姐妹染色单体有没有分离？" },
+          { "character": "player", "type": "monologue", "text": "……姐妹染色单体分离是在减数第二次分裂……那应该是第二次分裂出了问题。" }
+        ],
+        "groupB_correct": [
+          { "character": "seoa", "type": "intercom", "text": "正确。你自己找到了。" }
+        ],
+        "allCorrect": [
+          { "character": "system", "text": "分析准确率100%。第一区解锁。", "sfx": "assets/sfx/door_unlock.mp3", "screenEffect": "greenFlash" },
+          { "character": "player", "type": "monologue", "text": "……成了。" },
+          { "character": "junho", "text": "做得好，[NAME]。", "expression": "smile" },
+          { "character": "seoa", "type": "intercom", "text": "果然。第一关通过了。" },
+          { "character": "junho", "text": "总结一下——减数第一次分裂不分离时，来自父母的同源染色体整体一起移动，所以生殖细胞里会以对的形式包含不同的等位基因（Aa）。而减数第二次分裂不分离，是复制的姐妹染色单体没有分开，所以生殖细胞里会出现相同基因（AA或aa）重叠的情况。" },
+          { "character": "player", "text": "亲自找到的，确实印象深刻。" },
+          { "character": "junho", "text": "这就是重点所在。" }
+        ]
+      },
+      "next": "room1_clear"
+    },
+
+    {
+      "id": "room1_clear",
+      "type": "dialogue",
+      "background": "assets/backgrounds/bg_room1_1.png",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "分析准确率100%。第一区解锁。" },
+        { "character": "player", "type": "monologue", "text": "……成了。" },
+        { "character": "junho", "text": "做得好，[NAME]。" },
+        { "character": "seoa", "text": "果然。第一关通过了。" },
+        { "character": "junho", "text": "总结一下——减数第一次分裂不分离时，来自父母的同源染色体整体一起移动，所以生殖细胞里会以对的形式包含不同的等位基因（Aa）。而减数第二次分裂不分离，是复制的姐妹染色单体没有分开，所以生殖细胞里会出现相同基因（AA或aa）重叠的情况。" },
+        { "character": "player", "text": "亲自找到的，确实印象深刻。" },
+        { "character": "junho", "text": "这就是重点所在。" },
+        { "character": "player", "type": "monologue", "text": "初级研究员。被困着就晋升了——有点奇怪，但也不坏。", "rankUp": { "to": "初级研究员", "message": "晋升为初级研究员！" } }
+      ],
+      "next": "room2_intro"
+    },
+
+    {
+      "id": "room2_intro",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room2.png",
+      "characters_on_screen": [
+        { "character": "junho", "position": "right", "animation": "idle" },
+        { "character": "seoa", "position": "center", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "第二区任务。修复受损的系谱数据。必须判断遗传方式并找出核型异常。", "effect": "glitch" },
+        { "character": "player", "text": "系谱分析和核型分析同时进行？" },
+        { "character": "junho", "text": "同时看的话，两者互为提示。从系谱推断遗传方式，再用核型确认染色体数量。" },
+        { "character": "seoa", "text": "[NAME]，系谱分析的核心是找规律。看看发病者的位置——缩小范围，判断是显性还是隐性，是常染色体还是性染色体。" },
+        { "character": "player", "text": "感觉像推理。" },
+        { "character": "seoa", "text": "对。科学归根到底就是推理。", "expression": "smile" }
+      ],
+      "next": "room2_pedigree"
+    },
+
+    {
+      "id": "room2_pedigree",
+      "type": "simulation",
+      "roomId": 2,
+      "simulationType": "pedigreeAnalysis",
+      "background": "assets/backgrounds/lab_room2.png",
+      "data": {
+        "title": "红绿色盲系谱分析",
+        "description": "表现型正常的父母所生的儿子患有克氏综合征（XXY）且色盲（隐性）的情况",
+        "pedigree": {
+          "father": { "shape": "square", "phenotype": "normal", "color": "white", "genotype": "X^R Y" },
+          "mother": { "shape": "circle", "phenotype": "normal", "color": "white", "genotype": "X^R X^r" },
+          "son": { "shape": "square", "phenotype": "colorblind", "color": "black", "genotype": "X^r X^r Y" }
+        },
+        "displayGenotype": false,
+        "colorScheme": { "normal": "white", "colorblind": "black" }
+      },
+      "steps": [
+        {
+          "id": "step1_colorblind_source",
+          "question": "儿子携带的色盲基因（Xr）是从哪位父母那里遗传来的？",
+          "type": "choice",
+          "choices": ["父亲", "母亲"],
+          "correct": "母亲",
+          "intro": [
+            { "character": "player", "type": "monologue", "text": "父母都正常，但孩子出现了红绿色盲。色盲是X染色体连锁隐性遗传，基因符号是'r'。那么表现正常的父母怎么会生出色盲儿子呢？还有……" },
+            { "character": "junho", "text": "分析得不错，[NAME]。那么儿子携带的这个隐性色盲基因（Xr）是从哪位父母那里遗传来的？" }
+          ],
+          "feedbacks": {
+            "wrong_아버지": [
+              { "character": "junho", "text": "等一下，[NAME]！父亲是正常（X^R Y）的，父亲根本没有色盲基因（X^r）。而且关键是……父亲传给'儿子'的是X染色体，还是Y染色体？" },
+              { "character": "player", "type": "monologue", "text": "啊！儿子是男生，所以必须从父亲那里得到Y染色体。那儿子的X染色体不可能来自父亲……！" },
+              { "character": "player", "text": "对不起，前辈！我刚才搞错了。父亲只给儿子Y染色体，所以儿子的色盲基因（Xr）不可能来自父亲。正确答案是母亲！" }
+            ],
+            "correct_어머니": [
+              { "character": "junho", "text": "正确！父亲是正常（X^R Y）的，没有色盲基因，只给儿子Y，所以儿子的色盲基因（X^r）必须从母亲那里得到。也就是说，母亲表现正常，但她是携带色盲基因的携带者（X^R X^r）。" }
+            ]
+          }
+        },
+        {
+          "id": "step1_5_normal_son",
+          "type": "dialogue_only",
+          "dialogues": [
+            { "character": "player", "text": "原来如此。那这个儿子是从妈妈那里得到Xr，从爸爸那里得到Y，就是一个普通的色盲儿子（X^r Y）咯？" },
+            { "character": "seoa", "type": "intercom", "text": "那么，真的是这样吗？[NAME]，你看看刚刚收到的患者X精密细胞检查报告里的'核型数据'屏幕。你会发现非常奇特的地方。" }
+          ]
+        },
+        {
+          "id": "step2_karyotype",
+          "question": "看核型数据，判断是哪种遗传病。",
+          "type": "choice",
+          "karyotypeAsset": "assets/images/karyotype_47XXY.png",
+          "choices": ["是唐氏综合征。", "是克氏综合征。"],
+          "correct": "是克氏综合征。",
+          "intro": [
+            { "character": "player", "text": "染色体数量是47条。正常是46条。明显多了一条，是非整倍体核型。" },
+            { "character": "seoa", "text": "应该是因为不分离，生殖细胞里多进了一条染色体。你看出是哪条染色体出了问题吗？" }
+          ],
+          "feedbacks": {
+            "wrong_다운증후군": [
+              { "character": "junho", "text": "唐氏综合征确实也是染色体数量为47条的典型不分离疾病。但你在屏幕上点一下21号染色体看看？摆了几条？" },
+              { "character": "player", "type": "monologue", "text": "哦……21号染色体正常只有2条。唐氏综合征应该有3条21号……那就不是唐氏综合征了。" },
+              { "character": "junho", "text": "对。那就往下滚到性染色体（23号）那里看看。染色体的组成是怎么样的？" },
+              { "character": "player", "text": "性染色体位置有X、X、Y……三条！那是性染色体异常。啊，正确答案是克氏综合征！" }
+            ],
+            "correct_클라인펠터": [
+              { "character": "junho", "text": "完全正确！21号常染色体非常正常地有2条，但23号性染色体位置多了一条X染色体，呈XXY形态。这正是性染色体不分离导致的克氏综合征的典型核型。" },
+              { "character": "seoa", "text": "[NAME]，你在教科书上只看过数字的东西——现在正在直接通过数据来看。" },
+              { "character": "player", "type": "monologue", "text": "……实际看到，感觉不一样。" }
+            ]
+          }
+        },
+        {
+          "id": "step3_genotype",
+          "question": "这个儿子的性染色体基因型具体应该怎么表示？",
+          "type": "choice",
+          "choices": ["X^R X^r Y", "X^r Y", "X^r X^r Y"],
+          "correct": "X^r X^r Y",
+          "intro": [
+            { "character": "junho", "text": "好，那把第1步和第2步的线索合在一起看看，[NAME]。在脑子里把两条线索结合起来。" },
+            { "character": "player", "type": "monologue", "text": "等一下……第1步里说儿子是红绿色盲（r），X染色体上全都要有色盲基因（r）。而第2步核型分析发现儿子的性染色体组成是XXY？" },
+            { "character": "junho", "text": "那这个儿子的性染色体基因型具体应该怎么表示？" }
+          ],
+          "feedbacks": {
+            "wrong_X^R X^r Y": [
+              { "character": "junho", "text": "克氏综合征（XXY）的组成是对的！但如果基因型是X^R X^r Y，由于正常基因R对色盲基因r是显性，这个儿子的色盲表现型应该是'正常'。但这个儿子表现出了'红绿色盲'啊？" },
+              { "character": "player", "type": "monologue", "text": "啊！色盲是隐性，只有所有X染色体上都有色盲基因（r）才会表现出来。那混有正常的R就不行了。" }
+            ],
+            "wrong_X^r Y": [
+              { "character": "junho", "text": "那是一般'红绿色盲男性'的正常基因型。但我们刚才在第2步确认的患者X的性染色体数量是怎样的？X染色体多了一条吧？" },
+              { "character": "player", "type": "monologue", "text": "哎，儿子是克氏综合征，性染色体应该是XXY。X^r Y只有一条X染色体，不符合条件。" }
+            ],
+            "correct_X^r X^r Y": [
+              { "character": "player", "text": "那么……这个儿子的性染色体基因型不是X^r Y，而是两条X染色体都带有色盲基因的X^r X^r Y！" },
+              { "character": "junho", "text": "令人起鸡皮疙瘩的推理！对，性染色体组成是XXY的同时还要表现出红绿色盲，就必须是两条X染色体都带有色盲基因的X^r X^r Y形式！", "expression": "excited" },
+              { "character": "seoa", "text": "好，解开这个谜题的最终钥匙的形状已经确定了。要进入最后一步了吗？" }
+            ]
+          }
+        },
+        {
+          "id": "step4_hypothesis",
+          "question": "患者X（X^r X^r Y）出生的确切非整倍体机制是什么？",
+          "type": "choice_simulation",
+          "description": "可以选择三种非整倍体情景假设并进行模拟的'假设验证模拟器'",
+          "intro": [
+            { "character": "seoa", "text": "患者X的基因型已确认为X^r X^r Y。那么这种异常基因组成是父母中哪一方的哪次分裂发生不分离所产生的卵子和精子结合而生的呢？请用模拟器逐一验证三种假设，最终确定正确假设。" }
+          ],
+          "choices": [
+            {
+              "id": "hypothesisA",
+              "text": "假设A：父亲（X^R Y）的减数分裂中发生了性染色体不分离。",
+              "correct": false,
+              "animation": "father_nondisjunction",
+              "result_genotype": "X^R X^r Y → 正常表现型",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "啊……如果父亲发生了不分离，就会产生同时带有X^R 和Y的异常精子。这个精子与母亲的正常卵子（X^r）受精，儿子的基因型就是X^R X^r Y。但这样因为有正常基因R，儿子的眼睛应该是正常的啊。" },
+                { "character": "junho", "text": "对。如果是父亲的问题，就绝对不可能只给儿子重复传两个色盲基因（X^r X^r）。所以假设A是矛盾的！" }
+              ]
+            },
+            {
+              "id": "hypothesisB",
+              "text": "假设B：母亲（X^R X^r）的减数第一次分裂中发生了性染色体不分离。",
+              "correct": false,
+              "animation": "mother_meiosis1_nondisjunction",
+              "result_genotype": "X^R X^r Y → 正常表现型",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "母亲减数第一次分裂不分离的话……减数第一次分裂是不同的同源染色体分开的阶段，对吧？这里发生不分离，不同的等位基因就会都进入一个卵子，卵子的基因型就是X^R X^r。与正常精子Y结合，孩子就是X^R X^r Y了。" },
+                { "character": "seoa", "text": "对。X^R X^r Y同样无法解释儿子实际的红绿色盲表现型，所以假设B也被否定！" }
+              ]
+            },
+            {
+              "id": "hypothesisC",
+              "text": "假设C：母亲（X^R X^r）的减数第二次分裂中发生了性染色体不分离。",
+              "correct": true,
+              "animation": "mother_meiosis2_nondisjunction",
+              "result_genotype": "X^r X^r Y → 色盲表现型 ✓",
+              "feedbacks": [
+                { "character": "player", "type": "monologue", "text": "是母亲减数第二次分裂的错误！第一次分裂正常分开后，母亲的X^r染色体在第二次分裂时没能正常将姐妹染色单体分开，而是整体进入了卵子。复制体没有分开，结果形成了基因组成相同的X^r X^r卵子！加上父亲的正常Y精子结合，最终完成了X^r X^r Y！" },
+                { "character": "junho", "text": "完美！在第1号房学到的'相同的基因复制体（aa或X^r X^r）无法分离是减数第二次分裂不分离即姐妹染色单体错误'这一原理，通过系谱分析得到了漂亮的证明！", "expression": "excited" },
+                { "character": "seoa", "text": "做得非常好，[NAME]。面对科学上的错误时，退一步建立假设，通过数据对比自主否定矛盾的态度。这正是我们想要培养的伟大科学家的眼界。" }
+              ]
+            }
+          ]
+        }
+      ],
+      "onComplete": [
+        { "character": "system", "text": "假设验证100%匹配。患者X系谱修复成功。第二区解锁。", "screenEffect": "greenFlash", "sfx": "assets/sfx/door_unlock.mp3" },
+        { "character": "junho", "text": "两个同时搞定了。做得好，[NAME]。" },
+        { "character": "player", "text": "多亏了前辈。" },
+        { "character": "junho", "text": "不是。我只是问了问题。找到答案的是[NAME]。" },
+        { "character": "seoa", "text": "李俊赫前辈说得对。如果直接告诉答案，记不住的。自己找到的，永远不会忘。" }
+      ],
+      "rankUp": { "from": "初级研究员", "to": "高级研究员", "message": "晋升为高级研究员！" },
+      "monologue_after": "高级研究员。半天之内。",
+      "next": "room2_to_room3"
+    },
+
+    {
+      "id": "room2_to_room3",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lab_room2.png",
+      "dialogues": [
+        { "character": "junho", "text": "只剩最后一个房间了。" },
+        { "character": "player", "text": "主控室？" },
+        { "character": "seoa", "text": "那里——由我亲自来看。", "expression": "serious" }
+      ],
+      "next": "room3_enter"
+    },
+
+    {
+      "id": "room3_enter",
+      "type": "dialogue",
+      "background": "assets/backgrounds/master_room.png",
+      "bgm": "assets/bgm/grand_theme.mp3",
+      "characters_on_screen": [
+        { "character": "seoa", "position": "left", "animation": "idle", "flipX": true },
+        { "character": "junho", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "system", "text": "进入最终区域完成。启动获取首席研究员授权码的最后阶段：'遗传学知识的社会责任与元认知伦理分析'。", "effect": "glitch" },
+        { "character": "player", "text": "气氛完全变了。" },
+        { "character": "seoa", "text": "阐明遗传病的非整倍体机制、解开系谱，这是'伟大的第一步'。但我们科学家始终面临着比这更沉重、更重要的问题。" },
+        { "character": "player", "text": "沉重的问题？" },
+        { "character": "seoa", "text": "对。就是'我们所获得的知识，应该用到什么程度来造福人类？'这个问题。[NAME]，你听说过CRISPR-Cas9基因剪刀技术吗？" },
+        { "character": "player", "text": "是的，我了解到这是一种能精准找到特定DNA碱基序列并剪切编辑的革命性基因工程技术。据说有望成为遗传病的根本治疗方法，备受关注。" },
+        { "character": "seoa", "text": "对。这是非常强大而伟大的技术。但正因为它的强大，我们必须提出问题。" },
+        { "character": "system", "text": "案例1。当预测到即将出生的孩子患有致命性遗传病时，在受精卵阶段编辑基因是否应该被允许？", "effect": "hologram" },
+        { "character": "player", "type": "monologue", "text": "……为了治疗，当然是好事吧。是拯救那个肯定会受苦的孩子。但所长和前辈的眼神很认真。这不是简单地用'好、坏'就能回答的问题吗？" },
+        { "character": "junho", "text": "不要急着选一个答案。只有从多角度审视，知识的社会价值的边界才会显现。[NAME]，你认为伦理正当性的分量在哪里？" },
+        { "character": "seoa", "text": "编辑受精卵，意味着在这个人出生之前——在没有得到同意的情况下改变了他的基因。而且这个改变会传给这个人的孩子。" },
+        { "character": "player", "text": "……没有得到同意。" },
+        { "character": "seoa", "text": "是的。这既是为了不治疗就会受苦的孩子做出的选择——也是在决定一个尚未出生的人的未来。" },
+        { "character": "player", "type": "monologue", "text": "科学能做到的事和应该做的事，是不同的问题啊。" }
+      ],
+      "next": "room3_choice"
+    },
+
+    {
+      "id": "room3_choice",
+      "type": "choice",
+      "background": "assets/backgrounds/master_room.png",
+      "prompt": "以治疗遗传病为目的的受精卵基因编辑，你怎么看？",
+      "choices": [
+        {
+          "text": "选项A — 可以预防疾病带来的痛苦，应在治疗目的范围内积极允许。",
+          "tag": "允许",
+          "dialogues": [
+            { "character": "seoa", "text": "这是'预防与减轻痛苦'的'功利主义观点'。是优秀研究者应有的视角。但[NAME]，我们在这里又会碰到另一条界线。" },
+            { "character": "player", "text": "界线……？" },
+            { "character": "seoa", "text": "如果允许为了'治疗带来痛苦的疾病'而编辑受精卵，那么你认为'治疗'和'增强人类能力'的边界在哪里？比如，增加身高、提高智力、阻止老化的基因编辑，也能包含在减轻痛苦的'治疗'范围内吗？" },
+            { "character": "player", "type": "monologue", "text": "啊……创造没有痛苦的完美人类，和治疗疾病的区别……确实边界会变得模糊。稍有不慎，可能会演变成只有富人才能生出聪明完美基因孩子的'遗传不平等'。" },
+            { "character": "junho", "text": "洞察精准。治疗这一善意，可能不知不觉地导致社会不平等和人类工具化，始终认识到这一界线，是科学家的第二双眼睛。" },
+            { "character": "junho", "text": "没有标准答案，但不断思考那条边界，也是科学家的职责。" }
+          ],
+          "next": "room3_ending"
+        },
+        {
+          "text": "选项B — 不能允许为尚未出生、无法征求同意的未来世代决定基因。",
+          "tag": "禁止",
+          "dialogues": [
+            { "character": "seoa", "text": "这是尊重未来世代'自主权'和'同意权'的崇高人类尊严观点。即将出生的孩子并未同意自己的基因被编辑，而那个被编辑的基因也会永久地传给孩子的孩子。" },
+            { "character": "player", "text": "是的。以治疗为名，由他人随意裁断一个生命本质，我认为是危险的。" },
+            { "character": "seoa", "text": "这是非常有分量的见解。那么反过来这样问呢？明明有科学技术治疗的确切机会，却因父母或社会以'同意权'为由不介入，孩子终生生活在罕见遗传病的痛苦中，那个痛苦的责任是放任的父母和社会的，还是孩子本人完全承担的？" },
+            { "character": "player", "type": "monologue", "text": "啊……因为不使用技术而产生的痛苦也有伦理责任啊。使用技术是一种介入，不使用也可以是一种介入……真是很难找到平衡点。" },
+            { "character": "junho", "text": "对。即使知识存在却不行动，也要承担一种选择与责任的重量。科学家做出的所有判断背后，都悬着这巨大的伦理重量。" }
+          ],
+          "next": "room3_ending"
+        },
+        {
+          "text": "选项C — 原则上保留态度，但只对经过社会共识和监督的极少数罕见病有限度地允许。",
+          "tag": "有条件允许",
+          "dialogues": [
+            { "character": "seoa", "text": "这是信任监管和监督体系的合理现实主义观点。既能防止科学技术的肆意失控，又能向受苦的患者伸出最低限度的援手，是和谐的方式。" },
+            { "character": "player", "text": "是的。如果有严格的法律和监管机构运作，我相信可以防止滥用。" },
+            { "character": "seoa", "text": "那么[NAME]，那个'严格标准'究竟应该由谁来制定、由谁来管控？是科学界？是政府？还是公民社会？而且……即使一个国家严格管控，到没有监管的其他国家秘密接受基因编辑手术后回来的所谓'遗传医疗旅游'这种风船效应，又要如何监控？" },
+            { "character": "player", "type": "monologue", "text": "啊……实际上2018年中国发生了世界首例基因剪刀编辑婴儿的事件，那也是在监管缝隙中发生的。单个国家的监管无法完全控制全球性的科学失控啊。" },
+            { "character": "junho", "text": "就是这样。监管可以是法律上的解决方案，但不能成为完美的盾牌。最终最重要的是我们每位科学家心中的'伦理指南针'。" },
+            { "character": "junho", "text": "所以我们在这个研究所做的事——不只是简单的实验。" }
+          ],
+          "next": "room3_ending"
+        }
+      ]
+    },
+
+    {
+      "id": "room3_ending",
+      "type": "dialogue",
+      "background": "assets/backgrounds/master_room.png",
+      "screenEffect": "brighten",
+      "sfx": "assets/sfx/all_unlock.mp3",
+      "dialogues": [
+        { "character": "player", "type": "monologue", "text": "起初只是实习的第一天。" },
+        { "character": "player", "type": "monologue", "text": "被困了，解开了，思考了。" },
+        { "character": "player", "type": "monologue", "text": "科学原来是这么沉重的东西。" },
+        { "character": "system", "text": "深度分析完成。获得首席研究员授权码。全区解锁。", "effect": "glitch" }
+      ],
+      "next": "ending"
+    },
+
+    {
+      "id": "ending",
+      "type": "dialogue",
+      "background": "assets/backgrounds/lobby_bright.png",
+      "bgm": "assets/bgm/ending_theme.mp3",
+      "characters_on_screen": [
+        { "character": "player", "position": "left", "animation": "idle" },
+        { "character": "junho", "position": "center", "animation": "idle" },
+        { "character": "seoa", "position": "right", "animation": "idle" }
+      ],
+      "dialogues": [
+        { "character": "junho", "text": "辛苦了，[NAME]。真的。", "expression": "smile" },
+        { "character": "player", "text": "我才是。没有前辈的话，中途就卡住了。" },
+        { "character": "junho", "text": "不是。我只是在旁边陪着。" },
+        { "character": "seoa", "text": "[NAME]。" },
+        { "character": "player", "text": "是，所长。" },
+        { "character": "seoa", "text": "今天感觉怎么样？" },
+        { "character": "player", "text": "……感觉做了比想象中多得多的事。比解决问题更重要的——是我开始提出问题了。" },
+        { "character": "seoa", "text": "就是这个。这正是我想看到的。", "expression": "smile" },
+        { "character": "seoa", "text": "知识是可以教的。但会自己提出问题的人——是教不出来的。" },
+        { "character": "player", "type": "monologue", "text": "……没想到第一天会是这样。" },
+        { "character": "player", "type": "monologue", "text": "但明天还想来。" },
+        { "character": "junho", "text": "明天给你好好参观一下研究所。今天太乱了。", "expression": "smile" },
+        { "character": "player", "text": "谢谢，前辈。" },
+        { "character": "seoa", "text": "好了，现在真的可以下班了。今天一天——干得好，[NAME]。" }
+      ],
+      "next": "credits"
+    },
+
+    {
+      "id": "credits",
+      "type": "credits",
+      "rankUp": {
+        "from": "高级研究员",
+        "to": "首席研究员",
+        "message": "🏆 达成首席研究员！清除了所有区域。"
+      },
+      "message": "期待明天的研究所。",
+      "next": null
+    }
+
+  ]
+}
